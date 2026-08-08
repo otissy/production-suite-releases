@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Deliberately a plain console app, not a packaging framework: this repo
+    has no existing packaging tooling and the brief asked for the simplest
+    thing that actually works over a new dependency. `dotnet publish` with
+    these settings produces one self-contained .exe with no .NET runtime
+    required on the machine that runs it (see tools/publish.ps1 next to this
+    file for the exact command).
+  -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>ProductionSuiteInstaller</RootNamespace>
+    <AssemblyName>production-suite-installer</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+
+    <!-- Single-file, self-contained publish settings (used by tools/publish.ps1). -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+
+</Project>
